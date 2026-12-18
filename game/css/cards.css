@@ -1,0 +1,145 @@
+/* Card faces, board cells, line chips, and placement animations. */
+.board-grid{display:grid;grid-template-columns:repeat(5,82px);grid-template-rows:repeat(5,90px);gap:6px}
+.cell{
+  position:relative;border-radius:9px;border:1px dashed rgba(157,180,204,.4);
+  background:rgba(10,24,42,.55);display:flex;align-items:center;justify-content:center;
+}
+.cell .cell-coord{position:absolute;right:5px;bottom:3px;font-size:10px;color:rgba(157,180,204,.55);letter-spacing:.08em}
+.cell .cell-star{font-size:20px;color:rgba(201,162,75,.35)}
+.cell.playable{cursor:pointer}
+.cell.playable:hover,.cell.cursor{border:2px solid var(--brass2);background:rgba(201,162,75,.14);
+  box-shadow:0 0 14px rgba(232,200,122,.45) inset}
+.cell.in-preview-line{border-color:rgba(87,201,138,.8);background:rgba(87,201,138,.10)}
+.cell.blocked{
+  border:1px solid rgba(46,139,139,.7);cursor:default;
+  background:repeating-linear-gradient(135deg,#0d2f3d 0 10px,#123f50 10px 20px);
+  color:#7fd4d4;flex-direction:column;gap:2px;
+}
+.cell.blocked .reef-glyph{font-size:30px;line-height:1}
+.cell.blocked .reef-word{font-size:10px;letter-spacing:.3em}
+.cell.just-placed .card{animation:pop .38s ease-out}
+.cell.rival-flash{box-shadow:0 0 0 3px rgba(224,106,106,.8)}
+@keyframes pop{0%{transform:scale(1.22) rotate(-2deg)}60%{transform:scale(.96)}100%{transform:scale(1)}}
+/* ---- card face ---- */
+.card{
+  position:relative;width:100%;height:100%;border-radius:8px;color:#1c2433;overflow:hidden;
+  background:linear-gradient(155deg,#fffdf4 0%,#f7ecd2 70%,#efdfba 100%);
+  border:1px solid #b9a06a;box-shadow:0 3px 8px rgba(0,0,0,.4);
+  font-family:Georgia,"Times New Roman",serif;user-select:none;
+}
+.card .corner{position:absolute;display:flex;flex-direction:column;align-items:center;line-height:1;z-index:2}
+.card .corner .cr{font-size:19px;font-weight:bold}
+.card .corner .cs{font-size:15px}
+.card .corner .cl{font-size:9px;letter-spacing:.1em;opacity:.75}
+.card .corner.tl{left:5px;top:4px}
+.card .corner.br{right:5px;bottom:4px;transform:rotate(180deg)}
+.card .pip{position:absolute;transform:translate(-50%,-50%);font-size:23px;line-height:1}
+.card .pip.flip{transform:translate(-50%,-50%) rotate(180deg)}
+.card .face-art{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.card .face-letter{font-size:46px;font-weight:bold;line-height:.95;text-shadow:0 2px 0 rgba(201,162,75,.5)}
+.card .face-suit{font-size:30px;line-height:1}
+.card .face-band{margin-top:4px;font-size:9px;letter-spacing:.34em;color:#7a6428;text-transform:uppercase}
+.card .ace-suit{font-size:56px;line-height:1;text-shadow:0 3px 0 rgba(201,162,75,.45)}
+.card.ghost{opacity:.55;border:2px dashed var(--brass);box-shadow:0 0 16px rgba(232,200,122,.6)}
+.card.fixed-card{outline:2px solid var(--teal);outline-offset:-2px}
+.anchor-badge{
+  position:absolute;left:50%;bottom:3px;transform:translateX(-50%);z-index:3;
+  background:var(--teal);color:#eaffff;font-size:8.5px;letter-spacing:.22em;
+  padding:1px 6px;border-radius:6px;white-space:nowrap;
+}
+.card.mini{border-radius:6px}
+.card.mini .corner .cr{font-size:13px}
+.card.mini .corner .cs{font-size:11px}
+.card.mini .corner .cl{display:none}
+.card.mini .corner.tl{left:3px;top:2px}
+.card.mini .corner.br{right:3px;bottom:2px}
+.card.mini .pip{font-size:13px}
+.card.mini .face-letter{font-size:26px}
+.card.mini .face-suit{font-size:15px}
+.card.mini .face-band{display:none}
+.card.mini .ace-suit{font-size:30px}
+.card.big{width:92px;height:124px}
+.card.big .corner .cr{font-size:24px}
+.card.big .pip{font-size:30px}
+.card.big .face-letter{font-size:70px}
+.card.big .ace-suit{font-size:86px}
+/* ---- board with chips ---- */
+.board-with-chips{display:grid;grid-template-columns:92px 434px 92px;grid-template-rows:34px 474px 38px;gap:5px;align-items:stretch}
+.diag-chip{align-self:center}
+.row-chips{display:grid;grid-template-rows:repeat(5,90px);gap:6px}
+.col-chips{display:grid;grid-template-columns:repeat(5,82px);gap:6px}
+.line-chip{
+  display:flex;flex-direction:column;justify-content:center;gap:1px;padding:4px 7px;
+  border-radius:8px;border:1px solid rgba(157,180,204,.35);background:rgba(10,24,42,.7);
+  font-size:12.5px;line-height:1.25;color:var(--muted);overflow:hidden;
+}
+.line-chip .chip-label{font-weight:bold;color:var(--parchment);font-size:12.5px;line-height:1.15}
+.line-chip .chip-pts{font-size:12px}
+.line-chip.complete{border-color:var(--brass);background:rgba(201,162,75,.18);color:var(--brass2)}
+.line-chip.complete .chip-label{color:#ffe9b0}
+.line-chip.scoring{border-color:var(--good);background:rgba(87,201,138,.16)}
+.line-chip.preview{border-color:var(--good);box-shadow:0 0 10px rgba(87,201,138,.5);color:#c9f5da}
+.line-chip .chip-delta{color:var(--good);font-weight:bold}
+.col-chips .line-chip{align-items:center;text-align:center;padding:3px 2px}
+.diag-chip .line-chip{height:34px;align-items:center;text-align:center;justify-content:center;padding:2px 4px}
+/* ---- rival mini board ---- */
+.mini-board{display:grid;grid-template-columns:repeat(5,46px);grid-template-rows:repeat(5,47px);gap:4px;justify-content:center}
+.mini-board .cell{border-radius:6px}
+.mini-board .cell .cell-star{font-size:12px}
+.mini-board .cell.blocked .reef-glyph{font-size:16px}
+.mini-board .cell.blocked .reef-word{display:none}
+.mini-board .anchor-badge{display:none}
+.hand-row{display:flex;gap:8px;justify-content:center}
+.hand-slot{width:64px;height:84px;position:relative}
+.hand-slot .slot-tag{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);
+  font-size:9px;letter-spacing:.2em;color:var(--muted);white-space:nowrap}
+.hand-slot.empty{border:1px dashed rgba(157,180,204,.4);border-radius:7px;
+  display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px}
+/* ---- mini cards: big centred rank+suit, readable at board/hand size ---- */
+.card.mini .corner .cr{font-size:12px}
+.card.mini .corner .cs{font-size:10px}
+.card .mini-face{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;line-height:1}
+.card .mini-rank{font-size:23px;font-weight:bold;letter-spacing:.01em;
+  text-shadow:0 1px 0 rgba(201,162,75,.45)}
+.card .mini-suit{font-size:19px;line-height:1.05}
+.hand-slot .card .mini-rank{font-size:30px}
+.hand-slot .card .mini-suit{font-size:24px}
+.next-slot .card .mini-rank{font-size:27px}
+.next-slot .card .mini-suit{font-size:22px}
+/* ---- crosswind made visible: drifting arrows, corner glyphs, storm ---- */
+.wind-arrow{display:inline-block;color:#7fd4d4;font-weight:bold}
+.wind-arrow.d0{animation:wind-d0 1.6s ease-in-out infinite}
+.wind-arrow.d1{animation:wind-d1 1.6s ease-in-out infinite}
+@keyframes wind-d0{0%,100%{transform:translate(-2px,-2px);opacity:.65}
+  50%{transform:translate(2px,2px);opacity:1}}
+@keyframes wind-d1{0%,100%{transform:translate(2px,-2px);opacity:.65}
+  50%{transform:translate(-2px,2px);opacity:1}}
+.crosswind-banner{display:flex;align-items:center;justify-content:center;gap:10px;
+  color:var(--muted);font-size:12.5px;letter-spacing:.14em}
+.crosswind-banner .wind-arrow{font-size:17px}
+.crosswind-banner.storm{color:#ffe9b0;font-weight:bold;font-size:13.5px;
+  text-shadow:0 0 12px rgba(232,200,122,.75)}
+.crosswind-banner.storm .wind-arrow{color:var(--brass2);font-size:20px}
+.line-chip.diag{border-color:rgba(127,212,212,.55)}
+.line-chip.diag .chip-pts{color:#a8e6e6}
+.line-chip.diag.storm{border-color:var(--brass2);background:rgba(201,162,75,.26);
+  box-shadow:0 0 12px rgba(232,200,122,.55);color:#ffe9b0}
+.line-chip.diag.storm .wind-arrow{color:var(--brass2)}
+.line-chip.diag.storm .chip-pts{color:#ffe9b0;font-weight:bold}
+.corner-wind{position:absolute;z-index:4;width:19px;height:19px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;
+  color:#a8e6e6;background:rgba(8,26,40,.88);border:1px solid rgba(127,212,212,.75);
+  pointer-events:none}
+.corner-wind.tl{left:-7px;top:-7px}.corner-wind.tr{right:-7px;top:-7px}
+.corner-wind.bl{left:-7px;bottom:-7px}.corner-wind.br{right:-7px;bottom:-7px}
+.corner-wind.storm{color:#241a05;background:var(--brass2);border-color:#fff0c0;
+  box-shadow:0 0 10px rgba(232,200,122,.9)}
+.wind-pad{display:flex;align-items:center;justify-content:center;font-size:21px}
+.wind-pad.storm .wind-arrow{color:var(--brass2);font-size:24px;
+  text-shadow:0 0 10px rgba(232,200,122,.9)}
+.board-grid .cell{overflow:visible}
+/* diag chips: two compact nowrap lines inside the 34px corner slot */
+.diag-chip .line-chip{height:36px;padding:2px 3px;gap:0}
+.diag-chip .chip-label{font-size:11.5px;white-space:nowrap}
+.diag-chip .chip-pts{font-size:11px;white-space:nowrap;line-height:1.2}
